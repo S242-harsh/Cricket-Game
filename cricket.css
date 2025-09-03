@@ -1,17 +1,136 @@
+/* cricket.css */
+
 body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #2c3e50, #2980b9);
+  color: #fff;
   text-align: center;
+  margin: 0;
+  padding: 2rem 1rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.7);
+  letter-spacing: 2px;
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+/* Glow animation for header */
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px #fff, 0 0 10px #3498db, 0 0 20px #3498db,
+      0 0 40px #2980b9, 0 0 80px #2980b9;
+  }
+  to {
+    text-shadow: 0 0 20px #5dade2, 0 0 30px #5dade2, 0 0 50px #2980b9,
+      0 0 70px #2980b9, 0 0 90px #3498db;
+  }
 }
 
 .choice-button {
-  height: 100px;
-  width: 100px;
-  border: none;
-  margin: 10px;
-  background-color: rgb(164, 212, 130);
-  border-radius: 50px;
+  background: #34495e;
+  border: 3px solid #3498db;
+  border-radius: 15px;
+  margin: 1rem 0.8rem;
+  padding: 0.8rem;
   cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  width: 120px;
+  height: 120px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px #3498db;
+  animation: float 4s ease-in-out infinite;
+}
+
+.choice-button:hover {
+  background: #2980b9;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #85c1e9;
+}
+
+/* Floating animation for buttons */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+    box-shadow: 0 0 15px #3498db;
+  }
+  50% {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px #5dade2;
+  }
 }
 
 .choice-image {
-  height: 75px;
+  max-width: 70px;
+  max-height: 70px;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Score and results section */
+h3 {
+  font-weight: 600;
+  margin: 0.6rem auto;
+  font-size: 1.2rem;
+  color: #ecf0f1;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+  min-height: 1.6em;
+}
+
+/* Reset button styling */
+button[onclick] {
+  margin-top: 2rem;
+  padding: 0.7rem 1.8rem;
+  background: transparent;
+  border: 2px solid #ecf0f1;
+  border-radius: 25px;
+  color: #ecf0f1;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+  box-shadow: 0 0 10px #ecf0f1;
+}
+
+button[onclick]:hover {
+  background: #ecf0f1;
+  color: #2980b9;
+  box-shadow: 0 0 15px #2980b9;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .choice-button {
+    width: 90px;
+    height: 90px;
+    margin: 0.6rem 0.5rem;
+  }
+
+  .choice-image {
+    max-width: 50px;
+    max-height: 50px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1rem;
+    min-height: 1.4em;
+  }
+
+  button[onclick] {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.9rem;
+  }
 }
